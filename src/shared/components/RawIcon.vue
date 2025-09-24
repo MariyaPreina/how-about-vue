@@ -13,8 +13,8 @@
    * @property {string} [color] - Optional color for the icon.
    */
   type Props = {
-    name: string
-    color?: string
+    name: string;
+    color?: string;
   };
   const { name, color = '#333' } = defineProps<Props>();
 
@@ -22,7 +22,9 @@
 
   async function loader(iconName: string) {
     try {
-      icon.value = await (await import(`../assets/icons/${iconName}.svg?raw`)).default;
+      icon.value = await (
+        await import(`@/assets/icons/${iconName}.svg?raw`)
+      ).default;
     } catch (error) {
       icon.value = '';
     }
@@ -32,18 +34,18 @@
 </script>
 
 <style scoped>
-.icon {
-  --icon-color: v-bind(color);
-  
-  color: var(--icon-color, #e3e3e3);
-  display: flex;
-  flex-flow: row;
-  width: 1rem;
-  height: 1rem;
-  align-items: center;
-  justify-content: center;
-}
-.icon-bad {
-  color: #ccc;
-}
+  .icon {
+    --icon-color: v-bind(color);
+
+    color: var(--icon-color, #e3e3e3);
+    display: flex;
+    flex-flow: row;
+    width: 1rem;
+    height: 1rem;
+    align-items: center;
+    justify-content: center;
+  }
+  .icon-bad {
+    color: #ccc;
+  }
 </style>
