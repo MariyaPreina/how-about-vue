@@ -27,6 +27,7 @@ export default defineConfig({
     }),
     vue()
   ],
+  base: '/how-about-vue/',
   resolve: {
     alias: {
       '@': resolve(__dirname, 'src')
